@@ -1,0 +1,406 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1512">
+<title>圣诞快乐 · 张敏佳</title>
+<style>
+  :root {
+    --serif: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", "Noto Serif SC", serif;
+    --kai: "Kaiti SC", "STKaiti", "KaiTi", "KaiTi_GB2312", "Noto Serif CJK SC", serif;
+    --gold: #d8b06a;
+    --gold-hi: #f2dcae;
+    --ink: #35291d;
+    --paper: #f7f0e1;
+    --crimson: #7c1d1c;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; min-height: 100%; }
+
+  body {
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 28px 18px;
+    background:
+      radial-gradient(120% 90% at 50% 0%, #1a2b25 0%, #101b17 45%, #070c0a 100%);
+    color: #e9e3d6;
+    font-family: var(--serif);
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* 背景织物纹理 + 暗角 */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='.045'/></svg>");
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(75% 65% at 50% 45%, transparent 45%, rgba(0, 0, 0, .55) 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  #snow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* ---------- 书本式卡片 ---------- */
+  .stage {
+    position: relative;
+    z-index: 2;
+    perspective: 1800px;
+  }
+
+  .book {
+    position: relative;
+    width: min(86vw, 392px);
+    transform-style: preserve-3d;
+  }
+
+  /* 信纸 */
+  .letter {
+    position: relative;
+    padding: 40px 32px 34px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, .35), transparent 30%),
+      var(--paper);
+    color: var(--ink);
+    border-radius: 3px;
+    box-shadow:
+      0 26px 60px rgba(0, 0, 0, .55),
+      0 2px 0 rgba(255, 255, 255, .6) inset;
+    transform-origin: left center;
+  }
+  /* 纸纹 */
+  .letter::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23p)' opacity='.07'/></svg>");
+    border-radius: 3px;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+
+  .letter > * { position: relative; }
+
+  .to {
+    font-family: var(--kai);
+    font-size: 15px;
+    letter-spacing: .18em;
+    color: #6b5742;
+    margin: 0 0 6px;
+  }
+  .to b { color: var(--ink); font-weight: 600; }
+
+  .rule {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0 22px;
+    color: #b39a72;
+  }
+  .rule::before, .rule::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #c9b48e, transparent);
+  }
+  .rule svg { width: 26px; height: 26px; }
+
+  .body-text {
+    font-family: var(--kai);
+    font-size: 15.5px;
+    line-height: 2.05;
+    letter-spacing: .05em;
+    color: #3b2e20;
+  }
+  .body-text p { margin: 0 0 .9em; }
+  .body-text p:last-child { margin-bottom: 0; }
+
+  .sign {
+    margin-top: 26px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .date {
+    font-family: var(--serif);
+    font-size: 12px;
+    letter-spacing: .22em;
+    color: #8a7659;
+  }
+
+  /* 火漆印 */
+  .seal {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 34% 30%, #a5302c 0%, #7c1d1c 55%, #5a1312 100%);
+    box-shadow:
+      0 3px 8px rgba(80, 0, 0, .35),
+      inset 0 2px 5px rgba(255, 190, 170, .35),
+      inset 0 -3px 7px rgba(0, 0, 0, .35);
+    display: grid;
+    place-items: center;
+    transform: rotate(-8deg);
+    flex: 0 0 auto;
+  }
+  .seal span {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: #f3c9a8;
+    opacity: .85;
+    transform: rotate(8deg);
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, .4), 0 1px 0 rgba(255, 220, 200, .35);
+  }
+
+  /* 封面 */
+  .cover {
+    position: absolute;
+    inset: 0;
+    border-radius: 4px;
+    background:
+      radial-gradient(70% 60% at 50% 18%, #9a2a26 0%, #6f1a19 55%, #551210 100%);
+    box-shadow:
+      0 28px 62px rgba(0, 0, 0, .6),
+      inset 0 0 0 1px rgba(216, 176, 106, .35),
+      inset 0 0 44px rgba(0, 0, 0, .35);
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 1s cubic-bezier(.55, .06, .28, 1), box-shadow .9s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+            padding: 36px;
+    overflow: hidden;
+  }
+  .cover::before {
+    /* 金线边框 */
+    content: "";
+    position: absolute;
+    inset: 13px;
+    border: 1px solid rgba(216, 176, 106, .5);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+  .cover::after {
+    /* 封面的暗纹 */
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='c'><feTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='120' height='120' filter='url(%23c)' opacity='.05'/></svg>");
+    pointer-events: none;
+    mix-blend-mode: overlay;
+  }
+
+  .cover .orn {
+    width: 96px;
+    height: 96px;
+    margin-bottom: 6px;
+    opacity: .92;
+  }
+
+  .cover h1 {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 400;
+    letter-spacing: .30em;
+    text-indent: .30em;
+    color: var(--gold-hi);
+    text-shadow: 0 1px 0 rgba(0, 0, 0, .45), 0 0 18px rgba(216, 176, 106, .25);
+  }
+
+  .cover .hint {
+    position: absolute;
+    bottom: 34px;
+    font-family: var(--kai);
+    font-size: 12.5px;
+    letter-spacing: .2em;
+    color: rgba(242, 220, 174, .58);
+    animation: breathe 2.6s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    0%, 100% { opacity: .35; }
+    50%      { opacity: .85; }
+  }
+
+  .cover .to2 {
+    font-family: var(--kai);
+    font-size: 14px;
+    letter-spacing: .2em;
+    color: rgba(242, 220, 174, .8);
+    margin-top: 12px;
+  }
+
+  .book.open .cover {
+    transform: rotateY(-165deg);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+    pointer-events: none;
+    opacity: 0;
+    transition: transform 1s cubic-bezier(.55, .06, .28, 1), opacity .45s ease 1.05s;
+  }
+
+  .book.open .letter { animation: paper .9s .35s cubic-bezier(.2, .8, .3, 1) both; }
+  @keyframes paper {
+    from { opacity: .2; transform: translateX(-6px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .footline {
+    margin-top: 18px;
+    text-align: center;
+    font-family: var(--kai);
+    font-size: 12px;
+    letter-spacing: .24em;
+    color: rgba(233, 227, 214, .32);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cover { transition: none; }
+    .cover .hint { animation: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+
+<div class="stage">
+  <div class="book" id="book">
+    <article class="letter" aria-live="polite">
+      <p class="to">致　<b>张敏佳</b></p>
+
+      <div class="rule">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 3 L19 9 L26 10 L21 14 L22 21 L16 18 L10 21 L11 14 L6 10 L13 9 Z"
+                fill="none" stroke="#b39a72" stroke-width="1.2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div class="body-text">
+        <p>雪落下来的时候，一年的尾巴也就到了。</p>
+        <p>这一年辛苦了。</p>
+        <p>愿你接下来的日子：睡得安稳，笑得尽兴，<br>想做的事都来得及，想见的人都在身边。</p>
+        <p>圣诞快乐。</p>
+      </div>
+
+      <div class="sign">
+        <div class="date">二〇二六年 · 十二月二十五日</div>
+        <div class="seal"><span>安</span></div>
+      </div>
+    </article>
+
+    <section class="cover" id="cover" role="button" tabindex="0" aria-label="打开圣诞卡">
+      <svg class="orn" viewBox="0 0 120 120" aria-hidden="true">
+        <g fill="none" stroke="#d8b06a" stroke-width="1.1" stroke-linecap="round">
+          <path d="M60 16 C 78 16, 92 30, 92 46 C 92 64, 76 78, 60 78 C 44 78, 28 64, 28 46 C 28 30, 42 16, 60 16 Z"/>
+          <path d="M60 78 L60 100"/>
+          <path d="M40 88 L60 96 L80 88"/>
+          <path d="M60 30 C 70 38, 72 52, 60 62 C 48 52, 50 38, 60 30 Z"/>
+          <circle cx="30" cy="26" r="2.2" fill="#d8b06a" stroke="none"/>
+          <circle cx="90" cy="26" r="2.2" fill="#d8b06a" stroke="none"/>
+          <circle cx="22" cy="62" r="1.7" fill="#d8b06a" stroke="none"/>
+          <circle cx="98" cy="62" r="1.7" fill="#d8b06a" stroke="none"/>
+        </g>
+      </svg>
+      <h1>圣诞快乐</h1>
+      <div class="to2">致 张敏佳</div>
+      <div class="hint">轻触打开</div>
+    </section>
+  </div>
+
+  <div class="footline">MERRY CHRISTMAS</div>
+</div>
+
+<script>
+(function () {
+  // 雪花：数量少一点、慢一点，像真的夜雪
+  var cv = document.getElementById('snow');
+  var ctx = cv.getContext('2d');
+  var W = 0, H = 0, flakes = [];
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function resize() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function make() {
+    var n = Math.max(30, Math.round(W * H / 26000));
+    flakes = [];
+    for (var i = 0; i < n; i++) {
+      flakes.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: .7 + Math.random() * 2.2,
+        vy: .25 + Math.random() * .8,
+        vx: -.18 + Math.random() * .36,
+        a: .25 + Math.random() * .5,
+        ph: Math.random() * Math.PI * 2
+      });
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.ph += .008;
+      f.x += f.vx + Math.sin(f.ph) * .28;
+      f.y += f.vy;
+      if (f.y > H + 6) { f.y = -6; f.x = Math.random() * W; }
+      if (f.x < -6) f.x = W + 6;
+      if (f.x > W + 6) f.x = -6;
+      ctx.beginPath();
+      ctx.fillStyle = 'rgba(255,255,255,' + f.a + ')';
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+
+  resize(); make(); draw();
+  window.addEventListener('resize', function () { resize(); make(); });
+
+  // 打开封面
+  var book = document.getElementById('book');
+  var cover = document.getElementById('cover');
+  var opened = false;
+
+  function open() {
+    if (opened) return;
+    opened = true;
+    book.classList.add('open');
+  }
+
+  cover.addEventListener('click', open);
+  cover.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+  });
+})();
+</script>
+</body>
+</html>
